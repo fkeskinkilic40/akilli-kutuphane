@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Akıllı Kütüphane Yönetim Sistemi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sol Navigasyon Menüsü -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">📚</div>
+            <div>
+                <h2>Akıllı Kütüphane</h2>
+                <p>Yönetim Sistemi</p>
+            </div>
+        </div>
+
+        <p class="menu-title">YÖNETİM PANELİ</p>
+
+        <nav class="navigation">
+
+            <a href="#dashboard" class="nav-link active"
+                data-page="dashboard">
+                <span>🏠</span> Ana Sayfa
+            </a>
+
+            <a href="#books" class="nav-link"
+                data-page="books">
+                <span>📚</span> Kitaplar
+            </a>
+
+            <a href="#members" class="nav-link"
+                data-page="members">
+                <span>👥</span> Üyeler
+            </a>
+
+            <a href="#loans" class="nav-link"
+                data-page="loans">
+                <span>🔄</span> Ödünç İşlemleri
+            </a>
+
+            <a href="#reports" class="nav-link"
+                data-page="reports">
+                <span>📊</span> Raporlar
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="avatar">YK</div>
+            <div>
+                <h4>Yönetici</h4>
+                <p>Kütüphane Yönetimi</p>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- Mobil Menü Arka Planı -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Ana İçerik -->
+    <main class="main-content">
+
+        <!-- Üst Menü -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Menüyü aç veya kapat"
+                    aria-expanded="false">
+                    ☰
+                </button>
+
+                <h3 id="pageTitle">Yönetim Paneli</h3>
+
+            </div>
+
+            <div class="user-profile">
+                <span>Yönetici</span>
+                <div class="avatar">YK</div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- Ana Sayfa -->
+            <section class="page active" id="dashboard">
+
+                <div class="welcome">
+                    <h1>Kütüphane Genel Bakış</h1>
+                    <p>
+                        Kütüphanenizin güncel durumunu takip edin.
+                    </p>
+                </div>
+
+                <!-- İstatistik Kartları -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Toplam Kitap</span>
+                            <div class="stat-icon purple">📚</div>
+                        </div>
+                        <h2>10</h2>
+                        <p>Kayıtlı kitap sayısı</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Mevcut Kitap</span>
+                            <div class="stat-icon green">✓</div>
+                        </div>
+                        <h2>7</h2>
+                        <p>Ödünç alınabilir kitap</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Ödünç Verilen</span>
+                            <div class="stat-icon orange">🔄</div>
+                        </div>
+                        <h2>3</h2>
+                        <p>Aktif ödünç işlemi</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span>Toplam Üye</span>
+                            <div class="stat-icon blue">👥</div>
+                        </div>
+                        <h2>24</h2>
+                        <p>Kayıtlı üye sayısı</p>
+                    </div>
+
+                </div>
+
+                <!-- Ana Sayfa Kitap Tablosu -->
+                <div class="table-card">
+
+                    <div class="table-header">
+
+                        <div>
+                            <h2>Kitap Listesi</h2>
+                            <p>Kütüphanede kayıtlı kitaplar</p>
+                        </div>
+
+                        <button class="btn btn-primary" type="button">
+                            + Kitap Ekle
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Kitap Adı</th>
+                                    <th>Yazar</th>
+                                    <th>Kategori</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="dashboardBookList">
+                                <!-- JavaScript ile doldurulacak -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+                        Toplam 10 kitap kaydı bulunmaktadır.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Kitaplar Sayfası -->
+            <section class="page" id="books">
+
+                <div class="welcome">
+                    <h1>Kitap Yönetimi</h1>
+                    <p>Kütüphanedeki kitapları görüntüleyin.</p>
+                </div>
+
+                <div class="table-card">
+
+                    <div class="table-header">
+
+                        <div>
+                            <h2>Tüm Kitaplar</h2>
+                            <p>Kütüphane kitap koleksiyonu</p>
+                        </div>
+
+                        <button class="btn btn-primary" type="button">
+                            + Kitap Ekle
+                        </button>
+
+                    </div>
+
+                    <div class="table-responsive">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th>Kitap Adı</th>
+                                    <th>Yazar</th>
+                                    <th>Kategori</th>
+                                    <th>Durum</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="bookList">
+                                <!-- JavaScript ile doldurulacak -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+                        Toplam 10 kitap kaydı bulunmaktadır.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Üyeler Sayfası -->
+            <section class="page" id="members">
+
+                <div class="welcome">
+                    <h1>Üye Yönetimi</h1>
+                    <p>Kütüphane üyelerini yönetin.</p>
+                </div>
+
+                <div class="empty-card">
+                    <div class="empty-icon">👥</div>
+                    <h2>Üye Yönetimi</h2>
+                    <p>
+                        Bu modül ilerleyen aşamalarda geliştirilecektir.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Ödünç İşlemleri Sayfası -->
+            <section class="page" id="loans">
+
+                <div class="welcome">
+                    <h1>Ödünç İşlemleri</h1>
+                    <p>Kitap ödünç ve iade işlemlerini yönetin.</p>
+                </div>
+
+                <div class="empty-card">
+                    <div class="empty-icon">🔄</div>
+                    <h2>Ödünç Yönetimi</h2>
+                    <p>
+                        Bu modül ilerleyen aşamalarda geliştirilecektir.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- Raporlar Sayfası -->
+            <section class="page" id="reports">
+
+                <div class="welcome">
+                    <h1>Raporlar</h1>
+                    <p>Kütüphane istatistiklerini inceleyin.</p>
+                </div>
+
+                <div class="empty-card">
+                    <div class="empty-icon">📊</div>
+                    <h2>Raporlama Modülü</h2>
+                    <p>
+                        Bu modül ilerleyen aşamalarda geliştirilecektir.
+                    </p>
+                </div>
+
+            </section>
+
+            <footer class="footer">
+                © 2026 Akıllı Kütüphane Yönetim Sistemi
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
